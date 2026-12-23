@@ -20,7 +20,7 @@ cd vu-telegram-traffic-bot
 sudo bash install.sh
 ```
 
-Script tự cài `python3` + `vnstat`, hỏi `BOT_TOKEN` (dán vào rồi Enter, màn hình không hiện chữ là bình thường), rồi chạy bot nền bằng systemd, tự khởi động cùng máy.
+Script tự cài `python3` + `vnstat`, hỏi `BOT_TOKEN` (dán vào rồi Enter, chữ hiện rõ để kiểm tra, script in lại token và hỏi xác nhận), rồi chạy bot nền bằng systemd, tự khởi động cùng máy.
 
 3. Mở Telegram nhắn cho bot: `/start`
 

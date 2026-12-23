@@ -30,14 +30,26 @@ chmod +x /opt/vu-traffic-bot/bot.py
 if [ -f /etc/vu-traffic-bot.env ]; then
   echo "==> Đã có /etc/vu-traffic-bot.env, giữ nguyên token cũ."
 else
-  echo ""
-  echo "Dán BOT_TOKEN lấy từ @BotFather (gõ xong bấm Enter, màn hình không hiện chữ là bình thường):"
-  read -r -s -p "BOT_TOKEN: " TOKEN
-  echo ""
-  if [ -z "$TOKEN" ]; then
-    echo "Chưa nhập token, dừng cài đặt."
-    exit 1
-  fi
+  while true; do
+    echo ""
+    echo "Dán BOT_TOKEN lấy từ @BotFather rồi bấm Enter (chữ hiện rõ để kiểm tra):"
+    read -r -p "BOT_TOKEN: " TOKEN
+    TOKEN="$(printf '%s' "$TOKEN" | tr -d '[:space:]')"
+    if [ -z "$TOKEN" ]; then
+      echo "Chưa nhập token, thử lại."
+      continue
+    fi
+    if ! printf '%s' "$TOKEN" | grep -Eq '^[0-9]+:[A-Za-z0-9_-]+$'; then
+      echo "Token sai định dạng (đúng phải dạng 123456789:AAE...), dán lại nhé."
+      continue
+    fi
+    echo "Bạn vừa nhập (${#TOKEN} ký tự): $TOKEN"
+    read -r -p "Đúng token chưa? Enter = đúng, gõ n rồi Enter = nhập lại: " OK
+    case "$OK" in
+      n|N) continue ;;
+      *) break ;;
+    esac
+  done
   cat > /etc/vu-traffic-bot.env <<EOF
 BOT_TOKEN=$TOKEN
 INTERFACE=auto
